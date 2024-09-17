@@ -1,0 +1,12 @@
+﻿{
+  "Id": "W02Wj0hy5EGee5qSMht3CQ",
+  "Reference": "uUY9_0CtZ0qjuw02-AKHBg/W02Wj0hy5EGee5qSMht3CQ",
+  "ParentRef": "uUY9_0CtZ0qjuw02-AKHBg/nEYcEvCvDkeXO_ijGKKBZw",
+  "Name": "Chrome: Our Products",
+  "Type": "Screen",
+  "Created": "2024-09-13T09:18:17.9186105Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=23.4.1.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2024-09-13T09:18:17.9186105Z"
+}
