@@ -1,0 +1,181 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Azure_AddAttachment" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_attachmentName" Type="InArgument(x:String)" />
+    <x:Property Name="in_attachmentPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_azureUsername" Type="InArgument(x:String)" />
+    <x:Property Name="in_azurePAT" Type="InArgument(x:String)" />
+    <x:Property Name="in_azureProjectUrl" Type="InArgument(x:String)" />
+    <x:Property Name="in_bugId" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Azure_AddAttachment.in_azurePAT>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Azure_AddAttachment.in_azurePAT>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap:VirtualizedContainerService.HintSize>854,853.3333333333334</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Web</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Web</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Azure_AddAttachment" sap:VirtualizedContainerService.HintSize="558,748.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:Byte[]" Name="byteArray_imageToByte" />
+      <Variable x:TypeArguments="x:String" Name="str_attachmentUrl" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="Upload Attachments" sap:VirtualizedContainerService.HintSize="496,638" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:Byte[]">
+            <CSharpReference x:TypeArguments="s:Byte[]" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">byteArray_imageToByte</CSharpReference>
+          </OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:Byte[]">
+            <CSharpValue x:TypeArguments="s:Byte[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">System.IO.File.ReadAllBytes(in_attachmentPath)</CSharpValue>
+          </InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:InvokeCode ContinueOnError="{x:Null}" Code="        // HttpClient is intended to be instantiated once per application, rather than per-use.&#xD;&#xA;        System.Net.Http.HttpClient client = new System.Net.Http.HttpClient();&#xD;&#xA;&#xD;&#xA;        // Set up Basic Authentication&#xD;&#xA;        string credentials = Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(username + &quot;:&quot; + password));&#xD;&#xA;        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(&quot;Basic&quot;, credentials);&#xD;&#xA;&#xD;&#xA;        // Call asynchronous network methods in a try/catch block to handle exceptions.&#xD;&#xA;        try&#xD;&#xA;        {&#xD;&#xA;            System.Net.Http.ByteArrayContent content = new System.Net.Http.ByteArrayContent(imageToByte);&#xD;&#xA;            content.Headers.Add(&quot;content-type&quot;, &quot;application/octet-stream&quot;);&#xD;&#xA;         System.Net.Http.HttpResponseMessage response = client.PostAsync(projectUrl, content).Result;&#xD;&#xA;            response.EnsureSuccessStatusCode();&#xD;&#xA; &#x9;&#x9;&#x9;var task = response.Content.ReadAsStringAsync();&#xD;&#xA;            task.Wait();&#xD;&#xA;            string responseBody = task.Result;            &#xD;&#xA;&#x9;&#x9;&#x9;System.Console.WriteLine(responseBody);&#xD;&#xA;&#x9;&#x9;&#x9;var jsonObject = Newtonsoft.Json.JsonConvert.DeserializeObject&lt;dynamic&gt;(responseBody);&#xD;&#xA;   &#x9;&#x9;&#x9;attachmentUrl = jsonObject[&quot;url&quot;];&#xD;&#xA;        }&#xD;&#xA;        catch (System.Net.Http.HttpRequestException e)&#xD;&#xA;        {&#xD;&#xA;            System.Console.WriteLine(&quot;\nException Caught!&quot;);&#xD;&#xA;            System.Console.WriteLine(&quot;Message: {0}&quot;, e.Message);&#xD;&#xA;        }" DisplayName="Invoke Code-Add attachment" sap:VirtualizedContainerService.HintSize="434,165.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+        <ui:InvokeCode.Arguments>
+          <InArgument x:TypeArguments="s:Byte[]" x:Key="imageToByte">
+            <CSharpValue x:TypeArguments="s:Byte[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">byteArray_imageToByte</CSharpValue>
+          </InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="projectUrl">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">in_azureProjectUrl+"/_apis/wit/attachments?fileName="+in_attachmentName+"&amp;api-version=5.0"</CSharpValue>
+          </InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="username">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_azureUsername</CSharpValue>
+          </InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="password">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_azurePAT</CSharpValue>
+          </InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="attachmentUrl">
+            <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">str_attachmentUrl</CSharpReference>
+          </OutArgument>
+        </ui:InvokeCode.Arguments>
+      </ui:InvokeCode>
+      <ui:HttpClient ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" Result="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" StatusCode="{x:Null}" AcceptFormat="ANY" BodyFormat="application/xml" DisplayName="HTTP Request- Upload Attachment" EnableSSLVerification="True" sap:VirtualizedContainerService.HintSize="434,196.66666666666666" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="PATCH" TimeoutMS="6000">
+        <ui:HttpClient.Attachments>
+          <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+        </ui:HttpClient.Attachments>
+        <ui:HttpClient.Body>
+          <InArgument x:TypeArguments="x:String">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16" xml:space="preserve">"[{\"op\": \"add\", \"path\": \"/relations/-\", \"value\": " +
+                    "{\"rel\": \"AttachedFile\", \"url\": \"" + str_attachmentUrl + "\", \"attributes\": {\"name\": \"" + in_attachmentName + "\"}}}]"</CSharpValue>
+          </InArgument>
+        </ui:HttpClient.Body>
+        <ui:HttpClient.Cookies>
+          <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+        </ui:HttpClient.Cookies>
+        <ui:HttpClient.EndPoint>
+          <InArgument x:TypeArguments="x:String">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">in_azureProjectUrl+"/_apis/wit/workitems/"+in_bugId+"?api-version=7.1-preview.3"</CSharpValue>
+          </InArgument>
+        </ui:HttpClient.EndPoint>
+        <ui:HttpClient.Headers>
+          <InArgument x:TypeArguments="x:String" x:Key="Content-Type">application/json-patch+json</InArgument>
+        </ui:HttpClient.Headers>
+        <ui:HttpClient.Parameters>
+          <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+        </ui:HttpClient.Parameters>
+        <ui:HttpClient.Password>
+          <InArgument x:TypeArguments="x:String">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">in_azurePAT</CSharpValue>
+          </InArgument>
+        </ui:HttpClient.Password>
+        <ui:HttpClient.UrlSegments>
+          <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+        </ui:HttpClient.UrlSegments>
+        <ui:HttpClient.Username>
+          <InArgument x:TypeArguments="x:String">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">in_azureUsername</CSharpValue>
+          </InArgument>
+        </ui:HttpClient.Username>
+      </ui:HttpClient>
+    </Sequence>
+  </Sequence>
+</Activity>
