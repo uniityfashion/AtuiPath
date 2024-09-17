@@ -1,4 +1,4 @@
-# txhyperautomate-uipath
+# atuipath_utilities
 
 ## Overview
 
@@ -72,11 +72,5 @@ This TxHyperAutomate-Utilities Library project provides reusable activities and 
 
 Feel free to submit issues, fork the repository, and make pull requests. For significant changes, please open a discussion first.
 
-## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-This structure will give you a clear, concise README to guide other users or developers who want to work with your UiPath library project. Let me know if you need any adjustments!
 
