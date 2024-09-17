@@ -1,0 +1,42 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  UiPath.Orchestrator.Tenant: 'DefaultTenant' # Orchestrator tenant name
+  UiPath.Orchestrator.URL: 'https://cloud.uipath.com/ss_activewear/DefaultTenant/orchestrator_/?tid=40222&fid=134191' # Orchestrator instance URL
+  UiPath.Orchestrator.Folder: 'Shared' # Orchestrator shared folder name
+  UiPath.Package.ProjectPath: '$(Build.SourcesDirectory)' # Path to the UiPath project
+  UiPath.Package.OutputPath: '$(Build.ArtifactStagingDirectory)' # Output path for the built package
+  UiPath.Package.Name: 'atuipath_utilities' # Name of the UiPath package
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      packageType: 'sdk'
+      version: '5.x'
+
+  - checkout: self
+    persistCredentials: true
+    repository: https://dev.azure.com/sandsactivewear/UI%20Path/_git/UI%20Path # Azure Git repository URL
+
+  - task: UiPathPack@2
+    displayName: 'Pack UiPath Project'
+    inputs:
+      projectPath: '$(UiPath.Package.ProjectPath)'
+      outputPath: '$(UiPath.Package.OutputPath)'
+      version: '$(Build.BuildId)' # Using build ID for version
+
+  - task: UiPathDeploy@2
+    displayName: 'Deploy UiPath Package to Orchestrator'
+    inputs:
+      orchestratorTenant: '$(UiPath.Orchestrator.Tenant)'
+      orchestratorUrl: '$(UiPath.Orchestrator.URL)'
+      orchestratorFolder: '$(UiPath.Orchestrator.Folder)' # Using the shared folder
+      username: '$(Orchestrator_Username)'  # Secret variable in Azure DevOps
+      password: '$(Orchestrator_Password)'  # Secret variable in Azure DevOps
+      packagePath: '$(UiPath.Package.OutputPath)/atuipath_utilities.nupkg'
