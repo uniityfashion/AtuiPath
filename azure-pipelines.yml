@@ -22,7 +22,6 @@ steps:
 
   - checkout: self
     persistCredentials: true
-    repository: https://dev.azure.com/sandsactivewear/UI%20Path/_git/UI%20Path # Azure Git repository URL
 
   - task: UiPathPack@2
     displayName: 'Pack UiPath Project'
