@@ -1,0 +1,31 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  name: Default
+  demands: npm
+
+steps:
+- task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
+  displayName: 'UiPath Pack'
+  inputs:
+    versionType: AutoVersion
+    projectJsonPath: project.json
+    outputType: Library
+    splitOutput: false
+    orchestratorConnection: UiPathOrchestrator
+    traceLevel: Verbose
+
+- task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
+  displayName: 'UiPath Deploy'
+  inputs:
+    orchestratorConnection: UiPathOrchestrator
+    packagesPath: '$(Build.ArtifactStagingDirectory)\Output'
+    folderName: Shared
+    traceLevel: Verbose
+
