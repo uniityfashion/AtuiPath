@@ -8,7 +8,6 @@ trigger:
 
 pool:
   name: Default
-  demands: npm
 
 steps:
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
