@@ -25,6 +25,6 @@ steps:
   inputs:
     orchestratorConnection: UiPathOrchestrator
     packagesPath: '$(Build.ArtifactStagingDirectory)\Output'
-    folderName: Shared
+    folderName: Shared\Framework
     traceLevel: Verbose
 
