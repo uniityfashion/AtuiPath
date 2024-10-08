@@ -5,27 +5,27 @@ pool:
   name: Default
 
 variables:
-  majorVersion: 1           # Set the major version 
+  majorVersion: 1           # Set the major version (fixed)
   minorVersion: 2           # Set the initial minor version
 
 steps:
-# Step to increment minor version
-- task: Bash@3
+# Step to increment minor version using PowerShell
+- task: PowerShell@2
   displayName: 'Increment Minor Version'
   inputs:
     targetType: 'inline'
     script: |
       # Read current version variables
-      major=$(echo $(majorVersion))
-      minor=$(echo $(minorVersion))
+      $major = $env:majorVersion
+      $minor = $env:minorVersion
 
       # Increment minor version
-      minor=$((minor + 1))
-      newVersion="$major.$minor"
-      echo "New version: $newVersion"
+      $minor++
+      $newVersion = "$major.$minor"
+      Write-Host "New version: $newVersion"
 
       # Set the new version as a pipeline variable
-      echo "##vso[task.setvariable variable=newVersion]$newVersion"
+      Write-Host "##vso[task.setvariable variable=newVersion]$newVersion"
 
 # Step to use new version in UiPath Pack
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
@@ -40,9 +40,9 @@ steps:
     traceLevel: Verbose
 
 # Optional: Update minor version for future runs
-- task: Bash@3
+- task: PowerShell@2
   displayName: 'Update Pipeline Variable for Minor Version'
   inputs:
     targetType: 'inline'
     script: |
-      echo "##vso[task.setvariable variable=minorVersion]$minor"
+      Write-Host "##vso[task.setvariable variable=minorVersion]$minor"
