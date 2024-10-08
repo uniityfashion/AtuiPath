@@ -16,8 +16,8 @@ steps:
     targetType: 'inline'
     script: |
       # Read current version variables
-      $major = $env:majorVersion
-      $minor = $env:minorVersion
+      $major = [int]$env:majorVersion
+      $minor = [int]$env:minorVersion  # Explicitly cast to int
 
       # Increment minor version
       $minor++
