@@ -29,7 +29,6 @@ steps:
       # Set the new version as a pipeline variable
       Write-Host "##vso[task.setvariable variable=newVersion]$newVersion"
 
-steps:
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
   inputs:
