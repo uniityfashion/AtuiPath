@@ -46,3 +46,11 @@ steps:
     targetType: 'inline'
     script: |
       Write-Host "##vso[task.setvariable variable=minorVersion]$minor"
+
+- task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
+  displayName: 'UiPath Deploy'
+  inputs:
+    orchestratorConnection: UiPathOrchestrator
+    packagesPath: '$(Build.ArtifactStagingDirectory)\Output'
+    folderName: Shared/Framework
+    traceLevel: Verbose
