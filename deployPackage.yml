@@ -1,51 +1,22 @@
+# Pipeline to deploy ulilities library in Orchestrator Tenant Feed
+
 trigger:
 - main
 
 pool:
   name: Default
 
-variables:
-  majorVersion: 1           # Set the major version (fixed)
-  minorVersion: 2           # Set the initial minor version
-
 steps:
-# Step to increment minor version using PowerShell
-- task: PowerShell@2
-  displayName: 'Increment Minor Version'
-  inputs:
-    targetType: 'inline'
-    script: |
-      # Read current version variables
-      $major = [int]$env:majorVersion
-      $minor = [int]$env:minorVersion  # Explicitly cast to int
-
-      # Increment minor version
-      $minor++
-      $newVersion = "$major.$minor"
-      Write-Host "New version: $newVersion"
-
-      # Set the new version as a pipeline variable
-      Write-Host "##vso[task.setvariable variable=newVersion]$newVersion"
-
-# Step to use new version in UiPath Pack
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
   inputs:
     versionType: Custom
-    customVersion: '$(newVersion)'  # Use the auto-incremented version number
+    customVersion: '1.$(Build.BuildId)' 
     projectJsonPath: project.json
     outputType: Library
     splitOutput: false
     orchestratorConnection: UiPathOrchestrator
     traceLevel: Verbose
-
-# Optional: Update minor version for future runs
-- task: PowerShell@2
-  displayName: 'Update Pipeline Variable for Minor Version'
-  inputs:
-    targetType: 'inline'
-    script: |
-      Write-Host "##vso[task.setvariable variable=minorVersion]$minor"
 
 - task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
   displayName: 'UiPath Deploy'
@@ -54,3 +25,4 @@ steps:
     packagesPath: '$(Build.ArtifactStagingDirectory)\Output'
     folderName: Shared/Framework
     traceLevel: Verbose
+
