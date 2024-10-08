@@ -10,7 +10,8 @@ steps:
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
   inputs:
-    versionType: AutoVersion
+    versionType: Custom
+    customVersion: '1.$(Build.BuildId)' 
     projectJsonPath: project.json
     outputType: Library
     splitOutput: false
