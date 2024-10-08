@@ -1,0 +1,27 @@
+# Pipeline to deploy ulilities library in Orchestrator Tenant Feed
+
+trigger:
+- main
+
+pool:
+  name: Default
+
+steps:
+- task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
+  displayName: 'UiPath Pack'
+  inputs:
+    versionType: AutoVersion
+    projectJsonPath: project.json
+    outputType: Library
+    splitOutput: false
+    orchestratorConnection: UiPathOrchestrator
+    traceLevel: Verbose
+
+- task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
+  displayName: 'UiPath Deploy'
+  inputs:
+    orchestratorConnection: UiPathOrchestrator
+    packagesPath: '$(Build.ArtifactStagingDirectory)\Output'
+    folderName: Shared/Framework
+    traceLevel: Verbose
+
