@@ -6,34 +6,11 @@ trigger:
 pool:
   name: Default
 
-variables:
-  majorVersion: 1           # Set the major version (fixed)
-  minorVersion: 2           # Set the initial minor version
-
 steps:
-# Step to increment minor version using PowerShell
-- task: PowerShell@2
-  displayName: 'Increment Minor Version'
-  inputs:
-    targetType: 'inline'
-    script: |
-      # Read current version variables
-      $major = [int]$env:majorVersion
-      $minor = [int]$env:minorVersion  # Explicitly cast to int
-
-      # Increment minor version
-      $minor++
-      $newVersion = "$major.$minor"
-      Write-Host "New version: $newVersion"
-
-      # Set the new version as a pipeline variable
-      Write-Host "##vso[task.setvariable variable=newVersion]$newVersion"
-
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
   inputs:
-    versionType: Custom
-    customVersion: $newVersion
+    versionType: AutoVersion
     projectJsonPath: project.json
     outputType: Library
     splitOutput: false
