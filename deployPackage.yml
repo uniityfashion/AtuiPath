@@ -22,7 +22,7 @@ steps:
   displayName: 'Verify Package Version'
 
 # Step to update projectVersion in project.json
-- script: |
+- pwsh: |
     echo "Updating project version in project.json"
     # Check if jq is installed
     if (-Not (Get-Command jq -ErrorAction SilentlyContinue)) {
