@@ -21,6 +21,21 @@ steps:
     echo "Package version that will be used: $(packageVersion)"
   displayName: 'Verify Package Version'
 
+# Step to update projectVersion in project.json
+- script: |
+    echo "Updating project version in project.json"
+    # Check if jq is installed
+    if (-Not (Get-Command jq -ErrorAction SilentlyContinue)) {
+      Write-Host "jq is not installed. Installing jq..."
+      # Download jq
+      Invoke-WebRequest -Uri "https://github.com/stedolan/jq/releases/latest/download/jq-win64.exe" -OutFile "jq.exe"
+      Move-Item -Path "jq.exe" -Destination "C:\Windows\System32\jq.exe" -Force
+    }
+    # Update the projectVersion in project.json
+    & jq --arg version "$(packageVersion)" '.projectVersion = $version' project.json > tmp.json
+    Move-Item tmp.json project.json -Force
+  displayName: 'Update project.json Version'
+
 # Step to package the UiPath project using the generated version
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
