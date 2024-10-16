@@ -12,12 +12,14 @@ variables:
 
 steps:
 - script: |
+    setlocal
     set /a majorVersion=buildCount / 1000
     set /a minorVersion=(buildCount %% 1000) / 100
     set /a patchVersion=buildCount %% 100  # Increment patchVersion with every build
 
     echo Calculated Version: %majorVersion%.%minorVersion%.%patchVersion%
     echo ##vso[task.setvariable variable=packageVersion]%majorVersion%.%minorVersion%.%patchVersion%
+    endlocal
   displayName: 'Calculate Version'
   env:
     buildCount: $(Build.BuildId)  # Set the build count environment variable
