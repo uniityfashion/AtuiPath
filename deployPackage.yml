@@ -10,7 +10,9 @@ variables:
   patchVersion: $[counter(variables['Build.SourceBranchName'], 0)]  # Automatically increment the patch version
 
 steps:
-- script: echo ##vso[task.setvariable variable=packageVersion]$(majorVersion).$(minorVersion).$(patchVersion)
+- script: |
+    echo "##vso[task.setvariable variable=packageVersion]$(majorVersion).$(minorVersion).$(patchVersion)"
+    echo "Package Version: $(majorVersion).$(minorVersion).$(patchVersion)"
   displayName: 'Set Package Version'
 
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
