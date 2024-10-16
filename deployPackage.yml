@@ -34,7 +34,8 @@ steps:
     }
 
     # Update the projectVersion in project.json
-    & jq --arg version "$(packageVersion)" '.projectVersion = $version' project.json > tmp.json
+    $version = "$(packageVersion)"
+    & jq --arg version $version '.projectVersion = $version' project.json > tmp.json
     Move-Item tmp.json project.json -Force
   displayName: 'Update project.json Version'
 
