@@ -5,30 +5,18 @@ pool:
   name: Default
 
 variables:
-  buildCount: $[counter(variables['Build.SourceBranchName'], 0)]  # Automatically increment for every build
-  majorVersion: 0  # Start major version at 0
-  minorVersion: 0  # Start minor version at 0
-  patchVersion: 0  # Start patch version at 0
+  majorVersion: 1  # Define your major version
+  minorVersion: 0  # Define your minor version
+  patchVersion: $[counter(variables['Build.SourceBranchName'], 0)]  # Automatically increment the patch version
 
 steps:
-- script: |
-    setlocal
-    set /a majorVersion=buildCount / 1000
-    set /a minorVersion=(buildCount %% 1000) / 100
-    set /a patchVersion=buildCount %% 100  # Increment patchVersion with every build
-
-    echo Calculated Version: %majorVersion%.%minorVersion%.%patchVersion%
-    echo ##vso[task.setvariable variable=packageVersion]%majorVersion%.%minorVersion%.%patchVersion%
-    endlocal
-  displayName: 'Calculate Version'
-  env:
-    buildCount: $(Build.BuildId)  # Set the build count environment variable
+- script: echo ##vso[task.setvariable variable=packageVersion]$(majorVersion).$(minorVersion).$(patchVersion)
+  displayName: 'Set Package Version'
 
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
   inputs:
-    versionType: Specific  # Set this to Specific
-    version: $(packageVersion)  # Use the calculated package version
+    version: $(packageVersion)  # Use the custom version with two decimals
     projectJsonPath: project.json
     outputType: Library
     splitOutput: false
