@@ -16,6 +16,11 @@ steps:
     echo "Package Version: $(majorVersion).$(minorVersion).$(patchVersion)"
   displayName: 'Set and Display Package Version'
 
+# Step to explicitly echo package version and verify before packing
+- script: |
+    echo "Package version that will be used: $(packageVersion)"
+  displayName: 'Verify Package Version'
+
 # Step to package the UiPath project using the generated version
 - task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
   displayName: 'UiPath Pack'
