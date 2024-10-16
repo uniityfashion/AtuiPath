@@ -22,8 +22,9 @@ steps:
   displayName: 'Verify Package Version'
 
 # Step to update projectVersion in project.json
-- pwsh: |
-    echo "Updating project version in project.json"
+- powershell: |
+    Write-Host "Updating project version in project.json"
+    
     # Check if jq is installed
     if (-Not (Get-Command jq -ErrorAction SilentlyContinue)) {
       Write-Host "jq is not installed. Installing jq..."
@@ -31,6 +32,7 @@ steps:
       Invoke-WebRequest -Uri "https://github.com/stedolan/jq/releases/latest/download/jq-win64.exe" -OutFile "jq.exe"
       Move-Item -Path "jq.exe" -Destination "C:\Windows\System32\jq.exe" -Force
     }
+
     # Update the projectVersion in project.json
     & jq --arg version "$(packageVersion)" '.projectVersion = $version' project.json > tmp.json
     Move-Item tmp.json project.json -Force
