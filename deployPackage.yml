@@ -22,6 +22,7 @@ steps:
     splitOutput: false
     orchestratorConnection: UiPathOrchestrator
     traceLevel: Verbose
+    versionType: Custom  # Specify the version typee
 
 - task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
   displayName: 'UiPath Deploy'
