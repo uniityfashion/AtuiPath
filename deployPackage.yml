@@ -16,6 +16,7 @@ steps:
     splitOutput: false
     orchestratorConnection: UiPathOrchestrator
     traceLevel: Verbose
+    includeAllDependencies: true
 
 - task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
   displayName: 'UiPath Deploy'
