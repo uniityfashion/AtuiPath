@@ -6,7 +6,7 @@
     <x:Property Name="validColumnsAndValues" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
-  <sap:VirtualizedContainerService.HintSize>1408.8,7821.6</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1014.4000000000001,5078.4</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -100,13 +100,13 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="fetchDynamicDataStorageBucket" sap:VirtualizedContainerService.HintSize="977.6,7756.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="fetchDynamicDataStorageBucket" sap:VirtualizedContainerService.HintSize="760,5013.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="915.2,7668" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="697.6,4924.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Variables>
         <Variable x:TypeArguments="x:String" Name="testDataFileName" />
         <Variable x:TypeArguments="x:String" Name="orchestratorFolder" />
@@ -124,13 +124,13 @@
         <Variable x:TypeArguments="scg:List(sd:DataColumn)" Name="columnList" />
       </TryCatch.Variables>
       <TryCatch.Try>
-        <Sequence sap:VirtualizedContainerService.HintSize="878.4,7413.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
+        <Sequence sap:VirtualizedContainerService.HintSize="660.8,4670.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Sequence DisplayName="Fetching Generic Asset Values" sap:VirtualizedContainerService.HintSize="816,461.6" sap2010:WorkflowViewState.IdRef="Sequence_27">
+          <Sequence DisplayName="Fetching Generic Asset Values" sap:VirtualizedContainerService.HintSize="598.4,461.6" sap2010:WorkflowViewState.IdRef="Sequence_27">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -162,7 +162,7 @@
               </ui:LogMessage.Message>
             </ui:LogMessage>
           </Sequence>
-          <Sequence DisplayName="Check Project Type" sap:VirtualizedContainerService.HintSize="816,1427.2" sap2010:WorkflowViewState.IdRef="Sequence_18">
+          <Sequence DisplayName="Check Project Type" sap:VirtualizedContainerService.HintSize="598.4,1427.2" sap2010:WorkflowViewState.IdRef="Sequence_18">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -329,7 +329,7 @@
               </sap:WorkflowViewStateService.ViewState>
             </ui:IfElseIf>
           </Sequence>
-          <Sequence DisplayName="Set Data File Source" sap:VirtualizedContainerService.HintSize="816,1254.4" sap2010:WorkflowViewState.IdRef="Sequence_19">
+          <Sequence DisplayName="Set Data File Source" sap:VirtualizedContainerService.HintSize="598.4,1254.4" sap2010:WorkflowViewState.IdRef="Sequence_19">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -432,17 +432,18 @@
               </If.Else>
             </If>
           </Sequence>
-          <Sequence DisplayName="Extract &amp; Read Test Data From Storage Bucket" sap:VirtualizedContainerService.HintSize="816,1968.8" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <Sequence DisplayName="Extract &amp; Read Test Data From Storage Bucket" sap:VirtualizedContainerService.HintSize="598.4,1390.4" sap2010:WorkflowViewState.IdRef="Sequence_20">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Sequence DisplayName="Log Active Values" sap:VirtualizedContainerService.HintSize="496,635.2" sap2010:WorkflowViewState.IdRef="Sequence_32">
+            <Sequence DisplayName="Log Active Values" sap:VirtualizedContainerService.HintSize="496,56.8" sap2010:WorkflowViewState.IdRef="Sequence_32">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6">
@@ -606,33 +607,33 @@
               </Assign>
             </Sequence>
           </Sequence>
-          <Sequence DisplayName="Iterating Through All Valid Data Rows" sap:VirtualizedContainerService.HintSize="816,2212.8" sap2010:WorkflowViewState.IdRef="Sequence_25">
+          <Sequence DisplayName="Iterating Through All Valid Data Rows" sap:VirtualizedContainerService.HintSize="598.4,48" sap2010:WorkflowViewState.IdRef="Sequence_25">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="753.6,2100.8" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="753.6,1926.4" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="720,1960.8" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="720,1786.4" sap2010:WorkflowViewState.IdRef="Sequence_36">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <If sap:VirtualizedContainerService.HintSize="657.6,1872" sap2010:WorkflowViewState.IdRef="If_5">
+                    <If sap:VirtualizedContainerService.HintSize="657.6,1697.6" sap2010:WorkflowViewState.IdRef="If_5">
                       <If.Condition>
                         <InArgument x:TypeArguments="x:Boolean">
                           <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_99">CurrentRow[testCaseIDColumnIndex].ToString() == in_TestCaseID</CSharpValue>
                         </InArgument>
                       </If.Condition>
                       <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="624,1605.6" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="624,1431.2" sap2010:WorkflowViewState.IdRef="Sequence_38">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -674,7 +675,7 @@
                               </InArgument>
                             </Assign.Value>
                           </Assign>
-                          <ParallelForEach x:TypeArguments="sd:DataColumn" DisplayName="Parallel For Each" sap:VirtualizedContainerService.HintSize="561.6,1176" sap2010:WorkflowViewState.IdRef="ParallelForEach`1_3">
+                          <ParallelForEach x:TypeArguments="sd:DataColumn" DisplayName="Parallel For Each" sap:VirtualizedContainerService.HintSize="561.6,1001.6" sap2010:WorkflowViewState.IdRef="ParallelForEach`1_3">
                             <ParallelForEach.Values>
                               <InArgument x:TypeArguments="scg:IEnumerable(sd:DataColumn)">
                                 <CSharpValue x:TypeArguments="scg:IEnumerable(sd:DataColumn)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_133">columnList</CSharpValue>
@@ -690,7 +691,7 @@
                               <ActivityAction.Argument>
                                 <DelegateInArgument x:TypeArguments="sd:DataColumn" Name="currentColumn" />
                               </ActivityAction.Argument>
-                              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,1004" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,829.6" sap2010:WorkflowViewState.IdRef="Sequence_49">
                                 <Sequence.Variables>
                                   <Variable x:TypeArguments="x:String" Name="columnName" />
                                   <Variable x:TypeArguments="x:String" Name="columnValue" />
@@ -725,7 +726,7 @@
                                     </InArgument>
                                   </Assign.Value>
                                 </Assign>
-                                <If sap:VirtualizedContainerService.HintSize="449.6,688" sap2010:WorkflowViewState.IdRef="If_7">
+                                <If sap:VirtualizedContainerService.HintSize="449.6,513.6" sap2010:WorkflowViewState.IdRef="If_7">
                                   <If.Condition>
                                     <InArgument x:TypeArguments="x:Boolean">
                                       <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_127">!String.IsNullOrEmpty(CurrentRow[columnName].ToString())</CSharpValue>
@@ -738,13 +739,13 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <If.Then>
-                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,421.6" sap2010:WorkflowViewState.IdRef="Sequence_47">
+                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,247.2" sap2010:WorkflowViewState.IdRef="Sequence_47">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <InvokeMethod DisplayName="Invoke Method" sap:VirtualizedContainerService.HintSize="353.6,167.2" sap2010:WorkflowViewState.IdRef="InvokeMethod_4" MethodName="Add">
+                                      <InvokeMethod DisplayName="Invoke Method" sap:VirtualizedContainerService.HintSize="353.6,158.4" sap2010:WorkflowViewState.IdRef="InvokeMethod_4" MethodName="Add">
                                         <InvokeMethod.TargetObject>
                                           <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">
                                             <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_139">validColumnsAndValues</CSharpValue>
@@ -757,18 +758,6 @@
                                           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_129">columnValue</CSharpValue>
                                         </InArgument>
                                       </InvokeMethod>
-                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="353.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_23">
-                                        <ui:LogMessage.Level>
-                                          <InArgument x:TypeArguments="ui:LogLevel">
-                                            <CSharpValue x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="CSharpValue`1_132">UiPath.Core.Activities.LogLevel.Info</CSharpValue>
-                                          </InArgument>
-                                        </ui:LogMessage.Level>
-                                        <ui:LogMessage.Message>
-                                          <InArgument x:TypeArguments="x:Object">
-                                            <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_131">"Row Data Stored in the Dictionary Successfully"</CSharpValue>
-                                          </InArgument>
-                                        </ui:LogMessage.Message>
-                                      </ui:LogMessage>
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
@@ -809,7 +798,7 @@
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
-        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="881.6,23.2" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="664,23.2" sap2010:WorkflowViewState.IdRef="Catch`1_1">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
