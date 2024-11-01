@@ -7,7 +7,7 @@ pool:
   name: Default
 
 steps:
-- task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@4
+- task: uipath.vsts-uipath-package.uipath-pack.UiPathPack@5
   displayName: 'UiPath Pack'
   inputs:
     versionType: AutoVersion
@@ -18,7 +18,7 @@ steps:
     traceLevel: Verbose
     includeAllDependencies: true
 
-- task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@4
+- task: uipath.vsts-uipath-package.uipath-deploy.UiPathDeploy@5
   displayName: 'UiPath Deploy'
   inputs:
     orchestratorConnection: UiPathOrchestrator
