@@ -10,7 +10,7 @@
     <x:Property Name="in_ProviderName" Type="InArgument(x:String)" />
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
-  <sap:VirtualizedContainerService.HintSize>1408.8,2793.6</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1408.8,2452.8</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -116,13 +116,13 @@
       <AssemblyReference>ReporterForUiPath</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="customQuery" sap:VirtualizedContainerService.HintSize="889.6,2728.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="customQuery" sap:VirtualizedContainerService.HintSize="889.6,2388" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="827.2,2640" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="827.2,2299.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Variables>
         <Variable x:TypeArguments="x:String" Name="str_in_configLocation" />
         <Variable x:TypeArguments="x:String" Name="str_in_dbKeyName" />
@@ -132,7 +132,7 @@
         <Variable x:TypeArguments="x:String" Name="str_WhereClause" />
       </TryCatch.Variables>
       <TryCatch.Try>
-        <Sequence sap:VirtualizedContainerService.HintSize="790.4,2385.6" sap2010:WorkflowViewState.IdRef="Sequence_19">
+        <Sequence sap:VirtualizedContainerService.HintSize="790.4,2044.8" sap2010:WorkflowViewState.IdRef="Sequence_19">
           <Sequence.Variables>
             <Variable x:TypeArguments="ui:DatabaseConnection" Name="dbConnection" />
             <Variable x:TypeArguments="x:String" Name="TestAttribute" />
@@ -152,17 +152,7 @@
               <InArgument x:TypeArguments="x:Boolean">False</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign sap:VirtualizedContainerService.HintSize="728,113.6" sap2010:WorkflowViewState.IdRef="Assign_23">
-            <Assign.To>
-              <OutArgument x:TypeArguments="x:String">
-                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_32">in_QueryType</CSharpReference>
-              </OutArgument>
-            </Assign.To>
-            <Assign.Value>
-              <InArgument x:TypeArguments="x:String">SELECT</InArgument>
-            </Assign.Value>
-          </Assign>
-          <Switch x:TypeArguments="x:String" DisplayName="Switch" sap:VirtualizedContainerService.HintSize="728,2069.6" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+          <Switch x:TypeArguments="x:String" DisplayName="Switch" sap:VirtualizedContainerService.HintSize="728,1842.4" sap2010:WorkflowViewState.IdRef="Switch`1_2">
             <Switch.Default>
               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
                 <ui:LogMessage.Message>
@@ -340,7 +330,7 @@
                 </ui:LogMessage.Message>
               </ui:LogMessage>
             </Sequence>
-            <Sequence x:Key="DELETE" sap:VirtualizedContainerService.HintSize="688,1788.8" sap2010:WorkflowViewState.IdRef="Sequence_13">
+            <Sequence x:Key="DELETE" sap:VirtualizedContainerService.HintSize="688,1561.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -353,30 +343,6 @@
                   </InArgument>
                 </ui:LogMessage.Message>
               </ui:LogMessage>
-              <Assign sap:VirtualizedContainerService.HintSize="625.6,113.6" sap2010:WorkflowViewState.IdRef="Assign_13">
-                <Assign.To>
-                  <OutArgument x:TypeArguments="x:String">
-                    <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_14">str_SqlQuery</CSharpReference>
-                  </OutArgument>
-                </Assign.To>
-                <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">
-                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">string.Join(", ", in_ColumnValues.Select(kv =&gt; kv.Key + " = '" + kv.Value.ToString() + "'"))</CSharpValue>
-                  </InArgument>
-                </Assign.Value>
-              </Assign>
-              <Assign sap:VirtualizedContainerService.HintSize="625.6,113.6" sap2010:WorkflowViewState.IdRef="Assign_14">
-                <Assign.To>
-                  <OutArgument x:TypeArguments="x:String">
-                    <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_15">str_SetClause</CSharpReference>
-                  </OutArgument>
-                </Assign.To>
-                <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">
-                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">string.Join(", ", in_ColumnValues.Select(kv =&gt; kv.Key + " = '" + kv.Value.ToString() + "'"))</CSharpValue>
-                  </InArgument>
-                </Assign.Value>
-              </Assign>
               <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" CurrentIndex="{x:Null}" DisplayName="For Each currentKeyValuePairOfTextAndObject" sap:VirtualizedContainerService.HintSize="625.6,784" sap2010:WorkflowViewState.IdRef="ForEach`1_3">
                 <ui:ForEach.Body>
                   <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:Object)">
@@ -410,7 +376,7 @@
                               </Assign.To>
                               <Assign.Value>
                                 <InArgument x:TypeArguments="x:String">
-                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">currentKeyValuePairOfTextAndObject.Key + " = '" + currentKeyValuePairOfTextAndObject.Value.ToString() + "'"</CSharpValue>
+                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_76">currentKeyValuePairOfTextAndObject.Key + " = " + (currentKeyValuePairOfTextAndObject.Value.GetType() == typeof(string) ? "'" + currentKeyValuePairOfTextAndObject.Value.ToString() + "'" : currentKeyValuePairOfTextAndObject.Value.ToString())</CSharpValue>
                                 </InArgument>
                               </Assign.Value>
                             </Assign>
@@ -431,7 +397,7 @@
                               </Assign.To>
                               <Assign.Value>
                                 <InArgument x:TypeArguments="x:String">
-                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">str_WhereClause + " AND " + currentKeyValuePairOfTextAndObject.Key + " = '" + currentKeyValuePairOfTextAndObject.Value.ToString() + "'"</CSharpValue>
+                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_77">str_WhereClause + " AND " + currentKeyValuePairOfTextAndObject.Key + " = " + (currentKeyValuePairOfTextAndObject.Value.GetType() == typeof(string) ? "'" + currentKeyValuePairOfTextAndObject.Value.ToString() + "'" : currentKeyValuePairOfTextAndObject.Value.ToString())</CSharpValue>
                                 </InArgument>
                               </Assign.Value>
                             </Assign>
@@ -446,6 +412,12 @@
                     <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">in_Conditions</CSharpValue>
                   </InArgument>
                 </ui:ForEach.Values>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
               </ui:ForEach>
               <Assign sap:VirtualizedContainerService.HintSize="625.6,113.6" sap2010:WorkflowViewState.IdRef="Assign_15">
                 <Assign.To>
