@@ -351,7 +351,7 @@
                 </Assign.To>
                 <Assign.Value>
                   <InArgument x:TypeArguments="x:String">
-                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_78">string.Join(" AND ", in_Conditions.Select(kv =&gt; kv.Key + " = " + (kv.Value.GetType() == typeof(string) ? "'" + kv.Value.ToString() + "'" : kv.Value.ToString())))</CSharpValue>
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_80">string.Join(" AND ", in_Conditions.Select(kv =&gt; kv.Value is string ? kv.Key + " = '" + kv.Value + "'" : kv.Key + " = " + kv.Value))</CSharpValue>
                   </InArgument>
                 </Assign.Value>
               </Assign>
