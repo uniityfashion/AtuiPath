@@ -352,7 +352,7 @@
                 </Assign.To>
                 <Assign.Value>
                   <InArgument x:TypeArguments="x:String">
-                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_81">string.Join(" AND ", in_Conditions.Select(kv =&gt; kv.Value is string ? $"{kv.Key} = '{kv.Value}'" : $"{kv.Key} = {kv.Value}"));</CSharpValue>
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_84">string.Join(" AND ", in_Conditions.Select(kv =&gt; kv.Value is string[]? $"{kv.Key} IN ({string.Join(",", (kv.Value as string[]).Select(v =&gt; $"'{v}'"))})": kv.Value is string ? $"{kv.Key} = '{kv.Value}'": $"{kv.Key} = {kv.Value}"));</CSharpValue>
                   </InArgument>
                 </Assign.Value>
               </Assign>
