@@ -1,0 +1,6 @@
+{
+  "Name": "atuipath_utilities",
+  "ProjectType": "Library",
+  "Description": "This project is for utilities/common libraries required in UiPath projects",
+  "MainFile": "NewActivity.xaml"
+}
